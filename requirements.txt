@@ -1,0 +1,11 @@
+torch
+transformers
+librosa
+soundfile
+pandas
+numpy
+jiwer
+matplotlib
+pytest
+# Optional (fine-tuning phase): peft, datasets, accelerate
+# Optional (demo): gradio
