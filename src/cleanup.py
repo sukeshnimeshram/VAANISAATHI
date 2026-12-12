@@ -20,8 +20,17 @@ _PART_WORD = re.compile(r"\b[A-Za-z]{1,3}-(?=[A-Za-z]{2,})")
 
 
 def remove_fillers(text: str) -> str:
-    words = [w for w in text.split() if re.sub(r"\W", "", w).lower() not in FILLERS]
+    words = [w for w in text.split() if w.strip(".,!?;:").lower() not in FILLERS]
     return " ".join(words)
+
+_DANGLING = re.compile(r"^(?:[A-Za-z]{1,3}-)+$")
+
+
+def remove_dangling_fragments(text: str) -> str:
+    """Drop broken part-words that end with a hyphen: 'mi-', 'r-', 'N-N-N-'."""
+    words = [w for w in text.split() if not _DANGLING.match(w.strip(".,!?;:"))]
+    return " ".join(words)
+
 
 
 def fix_part_words(text: str) -> str:
@@ -62,6 +71,7 @@ def collapse_repeats(text: str, max_phrase: int = 3) -> str:
 
 def clean_transcript(text: str) -> str:
     text = remove_fillers(text)
+    text = remove_dangling_fragments(text)
     text = fix_part_words(text)
     text = collapse_repeats(text)
     text = re.sub(r"\.{2,}", "", text)          # stray '...'

@@ -21,3 +21,12 @@ def test_legitimate_repeat_kept():
 def test_no_change_on_fluent():
     s = "please tell me the time"
     assert clean_transcript(s) == s
+
+
+def test_mm_inside_word_not_removed():
+    assert clean_transcript("M&M and Mars") == "M&M and Mars"
+
+
+def test_dangling_fragments_removed():
+    assert clean_transcript("mi- mi- mixed to net negative r-") == "mixed to net negative"
+    assert clean_transcript("N-N-N-N-") == ""
